@@ -251,16 +251,16 @@ def shell(page, title_key, active, main, desc):
 """
 
 
-def page_head(crumb_key, crumb_label, title_key, title, sub_key, sub):
+def page_head(crumb_key, crumb_label, title_key, title, sub_key, sub, h1_key=None):
     return f"""
     <section class="page-head">
       <div class="container page-head__inner">
-        <nav class="crumbs" aria-label="مسار التنقل">
+        <nav class="crumbs" aria-label="مسار التنقل" data-i18n-aria="aria.breadcrumb" data-i18n-aria="aria.breadcrumb">
           <a href="index.html" data-i18n="nav.home">الرئيسية</a>
           <span aria-hidden="true">/</span>
-          <span>{crumb_label}</span>
+          <span data-i18n="{crumb_key}">{crumb_label}</span>
         </nav>
-        <h1>{title}</h1>
+        <h1 data-i18n="{h1_key or crumb_key}">{title}</h1>
         <p class="page-head__sub" data-i18n="{sub_key}">{sub}</p>
       </div>
     </section>
@@ -284,10 +284,7 @@ hero = f"""
           <h1>د. <span class="grad-text">هيثم طلعت</span></h1>
           <p class="hero-en">Dr. Haitham Talaat</p>
 
-          <p class="hero-lead">
-            باحث في نقد الإلحاد والرد على شبهات المشككين. هنا كل دروسه ووحداته مرتبة درسًا بعد درس،
-            ومناظراته وردوده، وكتبه للتحميل — تشاهد وتقرأ داخل المنصة نفسها.
-          </p>
+          <p class="hero-lead" data-i18n="hero.lead">باحث في نقد الإلحاد والرد على شبهات المشككين. هنا كل دروسه ووحداته مرتبة درسًا بعد درس، ومناظراته وردوده، وكتبه للتحميل — تشاهد وتقرأ داخل المنصة نفسها.</p>
 
           <div class="hero-ctas">
             <a class="btn btn--primary btn--lg" href="units.html">
@@ -304,7 +301,7 @@ hero = f"""
             <span class="hero-search__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
             </span>
-            <input id="hero-search-input" type="search" name="q" placeholder="اكتب سؤالك" data-i18n-ph="search.placeholder" aria-label="اكتب سؤالك">
+            <input id="hero-search-input" type="search" name="q" placeholder="اكتب سؤالك" data-i18n-ph="search.placeholder" aria-label="اكتب سؤالك" data-i18n-aria="search.placeholder">
             <button class="btn btn--primary" type="submit" data-i18n="search.btn">بحث</button>
           </form>
           <div class="search-results" id="hero-search-results" hidden></div>
@@ -329,7 +326,7 @@ hero = f"""
               <img class="profile-window__photo" src="assets/img/doctor.jpg" alt="د. هيثم طلعت" width="1080" height="1080" fetchpriority="high" decoding="async">
               <div>
                 <h2 class="profile-window__name">د. هيثم طلعت</h2>
-                <p class="profile-window__role">باحث في نقد الإلحاد والرد على الشبهات — مؤلف مشروع «بصائر»</p>
+                <p class="profile-window__role" data-i18n="hero.role">باحث في نقد الإلحاد والرد على الشبهات — مؤلف مشروع «بصائر»</p>
               </div>
               <div class="profile-window__stats">
                 <div class="profile-window__stat"><b>{len(VIDEOS)}</b><span data-i18n="label.video">فيديو</span></div>
@@ -367,7 +364,7 @@ sections = f"""
             </span>
             <h3 data-i18n="sections.units">الوحدات والدروس</h3>
             <p data-i18n="sections.unitsDesc">كل سلسلة في وحدة مستقلة، تفتحها فتظهر بطاقة الفيديو وتعمل من داخل الصفحة، ثم تنتقل من درس إلى الدرس الذي يليه.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">{len(UNITS)} وحدة</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="{len(UNITS)}" data-count-key="count.units">{len(UNITS)} وحدة</p>
           </a>
 
           <a class="card why-card" href="debates.html">
@@ -376,7 +373,7 @@ sections = f"""
             </span>
             <h3 data-i18n="sections.debates">المناظرات</h3>
             <p data-i18n="sections.debatesDesc">جولات المناظرة والمواجهات مع الملاحدة وأصحاب الفكر المخالف.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">{DEBATES} مناظرة</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="{DEBATES}" data-count-key="debates.callout">{DEBATES} مناظرة</p>
           </a>
 
           <a class="card why-card" href="shubuhat.html">
@@ -385,7 +382,7 @@ sections = f"""
             </span>
             <h3 data-i18n="sections.shuhat">الرد على الشبهات</h3>
             <p data-i18n="sections.shuhatDesc">ردود مباشرة على أشهر الشبهات، مع الوحدات الكاملة المخصصة لها.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">{SHUBUHAT} درس</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="{SHUBUHAT}" data-count-key="count.lessons">{SHUBUHAT} درس</p>
           </a>
 
           <a class="card why-card" href="books.html">
@@ -394,7 +391,7 @@ sections = f"""
             </span>
             <h3 data-i18n="sections.books">الكتب</h3>
             <p data-i18n="sections.booksDesc">كل كتب د. هيثم طلعت في بطاقات واحدة، ولكل كتاب زر تحميل PDF مباشر.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">{len(BOOKS)} كتاب</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="{len(BOOKS)}" data-count-key="count.books">{len(BOOKS)} كتاب</p>
           </a>
         </div>
       </div>
@@ -468,7 +465,7 @@ home_books = f"""
         </div>
         <div class="book-grid" id="home-books"></div>
         <div class="more-wrap">
-          <a class="btn btn--primary btn--lg" href="books.html">جميع الكتب ({len(BOOKS)})</a>
+          <a class="btn btn--primary btn--lg" href="books.html"><span data-i18n="home.allBooks">جميع الكتب</span> ({len(BOOKS)})</a>
         </div>
       </div>
     </section>
@@ -531,14 +528,15 @@ index_main = hero + sections + home_units + home_videos + how + home_books + faq
 # ------------------------------------------------------------------ الوحدات
 units_main = (
     page_head("nav.units", "الوحدات", "page.units", "الوحدات والدروس",
-              "page.unitsSub", f"{len(UNITS)} وحدة كاملة من دروس د. هيثم طلعت.")
+              "page.unitsSub", f"{len(UNITS)} وحدة كاملة من دروس د. هيثم طلعت.",
+              h1_key="sections.units")
     + f"""
     <section class="section">
       <div class="container">
         <div class="toolbar">
           <div class="search-field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="units-search" type="search" placeholder="ابحث باسم الوحدة…" data-i18n-placeholder="label.searchUnits" aria-label="ابحث في الوحدات">
+            <input id="units-search" type="search" placeholder="ابحث باسم الوحدة…" data-i18n-placeholder="label.searchUnits" aria-label="ابحث في الوحدات" data-i18n-aria="label.searchUnits">
           </div>
           <div class="chips" id="units-chips"></div>
         </div>
@@ -553,7 +551,7 @@ units_main = (
 unit_main = """
     <section class="page-head">
       <div class="container page-head__inner">
-        <nav class="crumbs" aria-label="مسار التنقل">
+        <nav class="crumbs" aria-label="مسار التنقل" data-i18n-aria="aria.breadcrumb">
           <a href="index.html" data-i18n="nav.home">الرئيسية</a>
           <span aria-hidden="true">/</span>
           <a href="units.html" data-i18n="nav.units">الوحدات</a>
@@ -609,10 +607,10 @@ videos_main = (
         <div class="toolbar">
           <div class="search-field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="videos-search" type="search" placeholder="ابحث في عناوين الفيديوهات…" data-i18n-placeholder="label.searchVideos" aria-label="ابحث في الفيديوهات">
+            <input id="videos-search" type="search" placeholder="ابحث في عناوين الفيديوهات…" data-i18n-placeholder="label.searchVideos" aria-label="ابحث في الفيديوهات" data-i18n-aria="label.searchVideos">
           </div>
           <div class="select-field">
-            <label class="sr-only" for="videos-unit">الوحدة</label>
+            <label class="sr-only" for="videos-unit" data-i18n="label.unit">الوحدة</label>
             <select id="videos-unit"></select>
           </div>
           <p class="result-count" id="videos-count"></p>
@@ -634,7 +632,7 @@ debates_main = (
         <div class="callout">
           <div>
             <h2 data-i18n="sections.debates">المناظرات</h2>
-            <p>وحدة كاملة بالترتيب — {DEBATES} مناظرة ومواجهة.</p>
+            <p data-i18n="debates.callout" data-count="{DEBATES}" data-count-key="count.debates">وحدة كاملة بالترتيب — {DEBATES} مناظرة ومواجهة.</p>
           </div>
           <a class="btn btn--primary" href="unit.html?id=auto-debates" data-i18n="label.openUnit">ابدأ الوحدة</a>
         </div>
@@ -654,7 +652,7 @@ shubuhat_main = (
       <div class="container">
         <div class="section-head">
           <span class="eyebrow" data-i18n="sections.shuhat">الرد على الشبهات</span>
-          <h2 class="section-title">وحدات كاملة في الرد</h2>
+          <h2 class="section-title" data-i18n="shuhat.unitsTitle">وحدات كاملة في الرد</h2>
         </div>
         <div class="grid-3" id="shubuhat-units"></div>
       </div>
@@ -663,8 +661,8 @@ shubuhat_main = (
     <section class="section section--alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">دروس فردية</span>
-          <h2 class="section-title">دروس في الشبهات</h2>
+          <span class="eyebrow" data-i18n="shuhat.eyebrow">دروس فردية</span>
+          <h2 class="section-title" data-i18n="shuhat.title">دروس في الشبهات</h2>
         </div>
         <p class="result-count" id="shubuhat-count"></p>
         <div class="video-grid" id="shubuhat-grid" style="margin-top:var(--s-5)"></div>
@@ -683,7 +681,7 @@ books_main = (
         <div class="toolbar">
           <div class="search-field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="books-search" type="search" placeholder="ابحث باسم الكتاب…" data-i18n-placeholder="label.searchBooks" aria-label="ابحث في الكتب">
+            <input id="books-search" type="search" placeholder="ابحث باسم الكتاب…" data-i18n-placeholder="label.searchBooks" aria-label="ابحث في الكتب" data-i18n-aria="label.searchBooks">
           </div>
           <div class="chips" id="books-chips"></div>
         </div>
@@ -697,7 +695,7 @@ books_main = (
 video_main = """
     <section class="page-head page-head--video">
       <div class="container page-head__inner">
-        <nav class="crumbs" aria-label="مسار التنقل">
+        <nav class="crumbs" aria-label="مسار التنقل" data-i18n-aria="aria.breadcrumb">
           <a href="index.html" data-i18n="nav.home">الرئيسية</a>
           <span aria-hidden="true">/</span>
           <a href="units.html" data-i18n="nav.units">الوحدات</a>

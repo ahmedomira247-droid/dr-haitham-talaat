@@ -112,10 +112,7 @@
           <h1>د. <span class="grad-text">هيثم طلعت</span></h1>
           <p class="hero-en">Dr. Haitham Talaat</p>
 
-          <p class="hero-lead">
-            باحث في نقد الإلحاد والرد على شبهات المشككين. هنا كل دروسه ووحداته مرتبة درسًا بعد درس،
-            ومناظراته وردوده، وكتبه للتحميل — تشاهد وتقرأ داخل المنصة نفسها.
-          </p>
+          <p class="hero-lead" data-i18n="hero.lead">باحث في نقد الإلحاد والرد على شبهات المشككين. هنا كل دروسه ووحداته مرتبة درسًا بعد درس، ومناظراته وردوده، وكتبه للتحميل — تشاهد وتقرأ داخل المنصة نفسها.</p>
 
           <div class="hero-ctas">
             <a class="btn btn--primary btn--lg" href="units.html">
@@ -132,7 +129,7 @@
             <span class="hero-search__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
             </span>
-            <input id="hero-search-input" type="search" name="q" placeholder="اكتب سؤالك" data-i18n-ph="search.placeholder" aria-label="اكتب سؤالك">
+            <input id="hero-search-input" type="search" name="q" placeholder="اكتب سؤالك" data-i18n-ph="search.placeholder" aria-label="اكتب سؤالك" data-i18n-aria="search.placeholder">
             <button class="btn btn--primary" type="submit" data-i18n="search.btn">بحث</button>
           </form>
           <div class="search-results" id="hero-search-results" hidden></div>
@@ -157,7 +154,7 @@
               <img class="profile-window__photo" src="assets/img/doctor.jpg" alt="د. هيثم طلعت" width="1080" height="1080" fetchpriority="high" decoding="async">
               <div>
                 <h2 class="profile-window__name">د. هيثم طلعت</h2>
-                <p class="profile-window__role">باحث في نقد الإلحاد والرد على الشبهات — مؤلف مشروع «بصائر»</p>
+                <p class="profile-window__role" data-i18n="hero.role">باحث في نقد الإلحاد والرد على الشبهات — مؤلف مشروع «بصائر»</p>
               </div>
               <div class="profile-window__stats">
                 <div class="profile-window__stat"><b>548</b><span data-i18n="label.video">فيديو</span></div>
@@ -193,7 +190,7 @@
             </span>
             <h3 data-i18n="sections.units">الوحدات والدروس</h3>
             <p data-i18n="sections.unitsDesc">كل سلسلة في وحدة مستقلة، تفتحها فتظهر بطاقة الفيديو وتعمل من داخل الصفحة، ثم تنتقل من درس إلى الدرس الذي يليه.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">35 وحدة</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="35" data-count-key="count.units">35 وحدة</p>
           </a>
 
           <a class="card why-card" href="debates.html">
@@ -202,7 +199,7 @@
             </span>
             <h3 data-i18n="sections.debates">المناظرات</h3>
             <p data-i18n="sections.debatesDesc">جولات المناظرة والمواجهات مع الملاحدة وأصحاب الفكر المخالف.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">37 مناظرة</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="37" data-count-key="debates.callout">37 مناظرة</p>
           </a>
 
           <a class="card why-card" href="shubuhat.html">
@@ -211,7 +208,7 @@
             </span>
             <h3 data-i18n="sections.shuhat">الرد على الشبهات</h3>
             <p data-i18n="sections.shuhatDesc">ردود مباشرة على أشهر الشبهات، مع الوحدات الكاملة المخصصة لها.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">38 درس</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="38" data-count-key="count.lessons">38 درس</p>
           </a>
 
           <a class="card why-card" href="books.html">
@@ -220,7 +217,7 @@
             </span>
             <h3 data-i18n="sections.books">الكتب</h3>
             <p data-i18n="sections.booksDesc">كل كتب د. هيثم طلعت في بطاقات واحدة، ولكل كتاب زر تحميل PDF مباشر.</p>
-            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)">27 كتاب</p>
+            <p class="muted" style="margin-top:12px;font-family:var(--font-mono);font-size:var(--fs-xs)" data-count="27" data-count-key="count.books">27 كتاب</p>
           </a>
         </div>
       </div>
@@ -286,7 +283,7 @@
         </div>
         <div class="book-grid" id="home-books"></div>
         <div class="more-wrap">
-          <a class="btn btn--primary btn--lg" href="books.html">جميع الكتب (27)</a>
+          <a class="btn btn--primary btn--lg" href="books.html"><span data-i18n="home.allBooks">جميع الكتب</span> (27)</a>
         </div>
       </div>
     </section>

@@ -12,6 +12,111 @@
     return window.HT_I18n ? window.HT_I18n.t(key, vars) : key;
   };
 
+  function tk(key, fallback) {
+    var v = t(key);
+    return (v && v !== key) ? v : (fallback === undefined ? "" : fallback);
+  }
+
+  function tf(key, vars, fallback) {
+    var s = tk(key, fallback || "");
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.split("{" + k + "}").join(vars[k]);
+      });
+    }
+    return s;
+  }
+
+  function currentLang() {
+    return (window.HT_I18n && window.HT_I18n.getLang) ? window.HT_I18n.getLang() : "ar";
+  }
+
+  // نسخة مترجمة من البيانات: عناوين الوحدات والأقسام وأسماء الكتب بلغة الواجهة،
+  // مع الاحتفاظ بالعربي للبحث. عناوين الفيديوهات تفضل عربي دايمًا.
+  var RAW = window.HT_DATA || { units: [], videos: [], books: [], doctor: {} };
+
+  function localizeData() {
+    D.units = (RAW.units || []).map(function (u) {
+      var c = {};
+      for (var k in u) if (Object.prototype.hasOwnProperty.call(u, k)) c[k] = u[k];
+      c._arTitle = u.title;
+      c._arDesc = u.desc || "";
+      c._arKind = u.kind || "";
+      c.title = tk("u." + u.id, u.title);
+      c.desc = u.desc ? tk("ud." + u.id, u.desc) : "";
+      c.kind = tk("k." + (u.kind || ""), u.kind || "");
+      return c;
+    });
+    D.books = (RAW.books || []).map(function (b) {
+      var c = {};
+      for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) c[k] = b[k];
+      c._arTitle = b.title;
+      c._arCat = b.category || "";
+      c.title = tk("b." + b.id, b.title);
+      c.category = tk("c." + (b.category || ""), b.category || "");
+      return c;
+    });
+    D.videos = RAW.videos || [];
+  }
+
+  // «776 ألف» => «776K views» حسب لغة الواجهة
+  function viewsText(value) {
+    var s = String(value || "").trim();
+    if (!s) return "";
+    if (currentLang() === "ar") return s + " مشاهدة";
+    var ascii = s.replace(/[\u0660-\u0669]/g, function (d) {
+      return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    });
+    var m = ascii.match(/([\d.]+)\s*(ألف|الف|مليون|مليار)?/);
+    if (!m) return s;
+    var n = parseFloat(m[1]);
+    if (isNaN(n)) return s;
+    if (m[2] === "ألف" || m[2] === "الف") n *= 1e3;
+    else if (m[2] === "مليون") n *= 1e6;
+    else if (m[2] === "مليار") n *= 1e9;
+    var txt;
+    try {
+      txt = new Intl.NumberFormat(currentLang(), { notation: "compact", maximumFractionDigits: 1 }).format(n);
+    } catch (e) {
+      txt = String(n);
+    }
+    return tf("count.views", { n: txt }, txt);
+  }
+
+  // «قبل 3 أشهر» => نص نسبي بلغة الواجهة
+  function whenText(value) {
+    var s = String(value || "").trim();
+    if (!s) return "";
+    var lang = currentLang();
+    if (lang === "ar") return s;
+    var ascii = s.replace(/[\u0660-\u0669]/g, function (d) {
+      return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    });
+    var n = 1;
+    var m = ascii.match(/([\d.]+)/);
+    if (m) n = parseFloat(m[1]) || 1;
+    var days;
+    if (/اليوم/.test(s)) days = 0;
+    else if (/سنتين/.test(s)) days = 730;
+    else if (/شهرين/.test(s)) days = 60;
+    else if (/أسبوعين|اسبوعين/.test(s)) days = 14;
+    else if (/يومين/.test(s)) days = 2;
+    else if (/سنة|سنوات|عام/.test(s)) days = Math.round(n * 365);
+    else if (/شهر|أشهر/.test(s)) days = Math.round(n * 30);
+    else if (/أسبوع|أسابيع/.test(s)) days = Math.round(n * 7);
+    else if (/يوم|أيام/.test(s)) days = Math.round(n);
+    else return s;
+    try {
+      var rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+      if (days < 14) return rtf.format(-days, "day");
+      if (days < 60) return rtf.format(-Math.round(days / 7), "week");
+      if (days < 365) return rtf.format(-Math.round(days / 30), "month");
+      return rtf.format(-Math.round(days / 365), "year");
+    } catch (e) {
+      return s;
+    }
+  }
+
   /* ------------------------------ أدوات ------------------------------ */
   function $(sel, ctx) {
     return (ctx || document).querySelector(sel);
@@ -68,8 +173,8 @@
     if (!s) return "";
     var h = Math.floor(s / 3600);
     var m = Math.round((s % 3600) / 60);
-    if (h) return h + " س " + (m ? m + " د" : "");
-    return m + " دقيقة";
+    if (h) return m ? tf("dur.hm", { h: num(h), m: num(m) }, num(h) + " س " + num(m) + " د") : tf("dur.h", { h: num(h) }, num(h) + " س");
+    return tf("dur.m", { m: num(m) }, num(m) + " دقيقة");
   }
 
   var ICONS = {
@@ -114,8 +219,8 @@
       (unit ? '<span class="chip chip--neutral">' + esc(unit.title) + "</span>" : "") +
       '<h3 class="video-card__title">' + esc(video.title) + "</h3>" +
       '<div class="video-card__meta">' +
-      (video.views ? "<span>" + esc(video.views) + " مشاهدة</span>" : "") +
-      (video.when ? "<span>" + esc(video.when) + "</span>" : "") +
+      (video.views ? "<span>" + esc(viewsText(video.views)) + "</span>" : "") +
+      (video.when ? "<span>" + esc(whenText(video.when)) + "</span>" : "") +
       "</div>" +
       '<div class="video-card__actions">' +
       '<a class="btn btn--sm btn--primary" href="video.html?id=' + encodeURIComponent(video.id) + '">' + t("label.watch") + "</a>" +
@@ -142,7 +247,7 @@
       "<h3>" + esc(unit.title) + "</h3>" +
       (unit.desc ? "<p>" + esc(unit.desc) + "</p>" : "") +
       '<div class="track-card__foot">' +
-      "<span>" + num(lessons) + " درس" + (dur ? " • " + dur : "") + "</span>" +
+      "<span>" + tf("count.lessons", { n: num(lessons) }, num(lessons) + " درس") + (dur ? " • " + dur : "") + "</span>" +
       '<span class="track-card__go">' + t("label.openUnit") + " " + ICONS.arrow + "</span>" +
       "</div>";
     return card;
@@ -166,11 +271,11 @@
       '<div class="' + coverClass(book) + ' has-cover">' +
       '<span class="book-cover__kicker">HAITHAM TALAAT</span>' +
       '<span class="book-cover__title">' + esc(book.title) + "</span>" +
-      '<span class="book-cover__author">د. هيثم طلعت</span>' +
-      '<img class="book-cover__img' + (book.light ? " book-cover__img--light" : "") + '" src="assets/img/covers/' + esc(book.id) + '.jpg" alt="غلاف ' + esc(book.title) + '" loading="lazy" decoding="async" onerror="this.remove()">' +
+      '<span class="book-cover__author">' + esc(tk("hero.title", "د. هيثم طلعت")) + "</span>" +
+      '<img class="book-cover__img' + (book.light ? " book-cover__img--light" : "") + '" src="assets/img/covers/' + esc(book.id) + '.jpg" alt="' + esc(tf("cover.alt", { t: book.title }, "غلاف " + book.title)) + '" loading="lazy" decoding="async" onerror="this.remove()">' +
       "</div>" +
       '<h3 class="book-card__title">' + esc(book.title) + "</h3>" +
-      '<span class="book-card__cat">' + esc(book.category || "كتاب") + "</span>" +
+      '<span class="book-card__cat">' + esc(book.category || tk("label.book", "كتاب")) + "</span>" +
       '<div class="book-card__actions">' +
       '<a class="btn btn--sm btn--primary" href="' + esc(book.pdf) + '" target="_blank" rel="noopener">' +
       ICONS.download + " " + t("label.download") + "</a>" +
@@ -292,7 +397,7 @@
     }
     var count = $("#unit-count");
     if (count) {
-      count.textContent = num(unitState.lessons.length) + " درس" + (totalDuration(unit) ? " • " + totalDuration(unit) : "");
+      count.textContent = tf("count.lessons", { n: num(unitState.lessons.length) }, num(unitState.lessons.length) + " درس") + (totalDuration(unit) ? " • " + totalDuration(unit) : "");
     }
 
     var playerBox = $("#unit-player");
@@ -450,9 +555,9 @@
   function buildRanker(index) {
     var docs = index.map(function (it) {
       var ttl = tokenize(it.t || "");
-      var body = tokenize((it.s || "") + " " + (it.t || ""));
+      var body = tokenize((it.s || "") + " " + (it.t || "") + " " + (it.x || ""));
       return { it: it, tt: countMap(ttl), bt: countMap(body), tl: ttl.length, bl: body.length,
-               nt: normAr(it.t || "").replace(/\s+/g, " "), nb: normAr((it.s || "") + " " + (it.t || "")).replace(/\s+/g, " ") };
+               nt: normAr(it.t || "").replace(/\s+/g, " "), nb: normAr((it.s || "") + " " + (it.t || "") + " " + (it.x || "")).replace(/\s+/g, " ") };
     });
     var N = docs.length, sumT = 0, sumB = 0, df = Object.create(null);
     docs.forEach(function (d) {
@@ -592,10 +697,19 @@
       return "unit.html?id=" + encodeURIComponent(it.id);
     }
     function row(it, kws) {
+      var title = it.t;
+      var sub = it.s || "";
+      if (it.k === "book") {
+        title = tk("b." + it.id, it.t);
+        sub = it.c ? tk("c." + it.c, it.c) : "";
+      } else if (it.k === "unit") {
+        title = tk("u." + it.id, it.t);
+        sub = it.s ? tk("ud." + it.id, it.s) : "";
+      }
       return '<a class="search-item" href="' + href(it) + '">' +
         '<span class="search-item__type">' + typeLabel(it.k) + "</span>" +
-        '<span class="search-item__body"><span class="search-item__title">' + highlight(it.t, kws) + "</span>" +
-        (it.s ? '<span class="search-item__sub">' + esc(String(it.s).slice(0, 90)) + "</span>" : "") +
+        '<span class="search-item__body"><span class="search-item__title">' + highlight(title, kws) + "</span>" +
+        (sub ? '<span class="search-item__sub">' + esc(String(sub).slice(0, 90)) + "</span>" : "") +
         "</span></a>";
     }
     function close() {
@@ -699,7 +813,7 @@
 
     function matches(u) {
       if (state.kind !== "all" && (u.kind || "سلسلة") !== state.kind) return false;
-      if (state.q && u.title.indexOf(state.q) === -1) return false;
+      if (state.q && (u.title + " " + (u._arTitle || "") + " " + (u.desc || "") + " " + (u._arDesc || "")).indexOf(state.q) === -1) return false;
       return true;
     }
 
@@ -856,7 +970,7 @@
     function render() {
       var list = D.books.filter(function (b) {
         if (state.cat !== "all" && b.category !== state.cat) return false;
-        if (state.q && (b.title + " " + (b.desc || "")).indexOf(state.q) === -1) return false;
+        if (state.q && (b.title + " " + (b._arTitle || "") + " " + (b.desc || "") + " " + (b.category || "") + " " + (b._arCat || "")).indexOf(state.q) === -1) return false;
         return true;
       });
       grid.innerHTML = "";
@@ -1030,8 +1144,8 @@
       if (idx >= 0) metaBits.push('<span class="video-page__num" dir="ltr">' + String(idx + 1).padStart(2, "0") + " / " + lessons.length + "</span>");
     }
     if (video.duration) metaBits.push("<span>" + esc(video.duration) + "</span>");
-    if (video.views) metaBits.push("<span>" + esc(video.views) + " " + t("label.views") + "</span>");
-    if (video.when) metaBits.push("<span>" + esc(video.when) + "</span>");
+    if (video.views) metaBits.push("<span>" + esc(viewsText(video.views)) + "</span>");
+    if (video.when) metaBits.push("<span>" + esc(whenText(video.when)) + "</span>");
     meta.innerHTML = metaBits.join('<span class="dot" aria-hidden="true">·</span>');
 
     // أزرار التنقل
@@ -1102,7 +1216,19 @@
   }
 
   /* ------------------------- التشغيل ------------------------- */
+  // عدادات الأقسام في الرئيسية («35 وحدة»، «27 كتاب»...) بلغة الواجهة
+  function fillCounts() {
+    document.querySelectorAll("[data-count]").forEach(function (node) {
+      var n = parseInt(node.getAttribute("data-count"), 10) || 0;
+      var key = node.getAttribute("data-count-key") || "";
+      var fallback = node.textContent || num(n);
+      node.textContent = key ? tf(key, { n: num(n) }, fallback) : num(n);
+    });
+  }
+
   function boot() {
+    localizeData();
+    fillCounts();
     initHome();
     initUnitPage();
     initContinue();
@@ -1128,6 +1254,7 @@
     var lang = window.HT_I18n ? window.HT_I18n.getLang() : "ar";
     if (lang === renderedLang) return;
     renderedLang = lang;
+    localizeData();
     boot();
   });
 

@@ -26,12 +26,18 @@
     }
   } catch (e) {}
 
-  function t(key) {
+  function t(key, vars) {
     var dict = DICT[currentLang] || DICT.ar || {};
-    if (dict[key] !== undefined) return dict[key];
-    var fb = DICT.en || {};
-    if (fb[key] !== undefined) return fb[key];
-    return (DICT.ar && DICT.ar[key]) || key;
+    var out;
+    if (dict[key] !== undefined) out = dict[key];
+    else if (DICT.en && DICT.en[key] !== undefined) out = DICT.en[key];
+    else out = (DICT.ar && DICT.ar[key]) || key;
+    if (vars && typeof out === "string") {
+      Object.keys(vars).forEach(function (k) {
+        out = out.split("{" + k + "}").join(vars[k]);
+      });
+    }
+    return out;
   }
 
   function apply() {

@@ -3196,8 +3196,8 @@ window.HT_DATA = {
       "id": "CSIry2i0nTI",
       "title": "كيف أتخلص من الإباحية والعادة السرية وطوفان الشبهات والشهوات | لقاء مع د. علي قاسم و د. أحمد جلال",
       "duration": "2:05:16",
-      "views": "‫د. هيثم طلعت Dr. Haitham Talaat",
-      "when": "341 ألف",
+      "views": "341 ألف",
+      "when": "",
       "unit": "auto-shubuhat",
       "n": 0
     },
