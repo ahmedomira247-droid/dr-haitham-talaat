@@ -1,0 +1,83 @@
+name: تحديث المحتوى اليومي
+
+# يعمل مرة كل يوم 06:00 بتوقيت القاهرة (04:00 UTC).
+# ويمكن تشغيله يدويًا من تبويب Actions في أي وقت.
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-content-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      # لو السرّين موجودين هننشر من هنا مباشرة، ولو مش موجودين الاعتماد على ربط الريبو بلوحة Cloudflare
+      CF_READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: تجهيز أدوات الصور والـPDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils imagemagick
+
+      - name: سحب الجديد من يوتيوب وIslamHouse
+        run: python3 scripts/update_content.py
+
+      - name: بناء الصفحات وفهرس البحث
+        run: |
+          python3 build.py
+          python3 make_search_index.py
+
+      - name: فحص السلامة قبل النشر
+        run: python3 scripts/verify_site.py
+
+      - name: هل فيه تغييرات؟
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "مفيش محتوى جديد النهاردة."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --porcelain | head -20
+          fi
+
+      - name: نشر على Cloudflare Pages
+        if: steps.changes.outputs.changed == 'true' && env.CF_READY == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy . --project-name=haitham-octo --branch=main --commit-dirty=true
+
+      - name: حفظ التغييرات في الريبو
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "تحديث تلقائي للمحتوى: $(date -u +%Y-%m-%d)"
+          git push
+
+      # لو الريبو مربوط بـCloudflare Pages من اللوحة، الـpush بينشر لوحده، فبنستنى شوية
+      - name: انتظار النشر
+        if: steps.changes.outputs.changed == 'true'
+        run: sleep 60
+
+      - name: فحص الموقع المنشور
+        if: steps.changes.outputs.changed == 'true'
+        run: python3 scripts/smoke_live.py
