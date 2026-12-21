@@ -383,7 +383,9 @@ button {
 }
 
 .nav {
-  height: var(--header-h);
+  min-height: var(--header-h);
+  height: auto;
+  padding-block: 6px;
   display: flex;
   align-items: center;
   gap: var(--s-5);
@@ -397,6 +399,42 @@ button {
   font-size: 1.25rem;
   flex: none;
 }
+
+/* الاسم العربي وفوقه/تحته السطر الإنجليزي بعرضه بالظبط */
+.brand__text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.brand__ar {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand__en {
+  display: none;
+  /* عرض صفر في الحساب + 100% في الرسم: العرض بيتبع السطر العربي بالظبط */
+  width: 0;
+  min-width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Inter", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 300;
+  font-size: 0.52em;
+  letter-spacing: 0.005em;
+  line-height: 1.35;
+  color: var(--pink);
+  opacity: .95;
+}
+
+html[lang="ar"] .brand__en { display: block; }
 
 .brand__mark {
   width: 70px;

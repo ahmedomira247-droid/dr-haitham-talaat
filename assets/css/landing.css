@@ -848,7 +848,9 @@ html[dir="ltr"] .profile-window {
 @media (max-width: 400px) {
   .nav-actions { gap: 4px; }
   .nav-actions > .btn--primary { display: none; }
-  .brand span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; }
+  .brand__ar { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; }
+  .brand__text { overflow: visible; max-width: none; }
+  .brand__en { max-width: none; overflow: visible; }
   .nav { min-width: 0; }
   .lang-picker__btn { padding: 0 6px; gap: 2px; }
 }

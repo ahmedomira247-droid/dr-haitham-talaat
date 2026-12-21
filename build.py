@@ -119,7 +119,10 @@ def shell(page, title_key, active, main, desc):
     <div class="container nav">
       <a class="brand" href="index.html" data-i18n-aria="nav.brandAria">
         <span class="brand__mark" aria-hidden="true">{LOGO_SVG}</span>
-        <span data-i18n="hero.title">د. هيثم طلعت</span>
+        <span class="brand__text">
+          <span class="brand__ar" data-i18n="hero.title">د. هيثم طلعت</span>
+          <span class="brand__en" aria-hidden="true">Dr. Haitham Talaat</span>
+        </span>
       </a>
 
       <nav aria-label="التنقل الرئيسي" data-i18n-aria="nav.aria">
