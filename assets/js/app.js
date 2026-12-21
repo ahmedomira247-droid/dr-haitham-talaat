@@ -849,7 +849,7 @@
         var head = el("div", "section-block__head");
         head.innerHTML =
           "<h2>" + t(section.key) + "</h2>" +
-          '<span class="section-block__count">' + num(inSection.length) + " " + t("label.units") + "</span>";
+          '<span class="section-block__count">' + plural("count.units", inSection.length, num(inSection.length) + " " + t("label.units")) + "</span>";
         var inner = el("div", "grid grid-3");
         inSection.forEach(function (u) {
           var idx = D.units.indexOf(u);
