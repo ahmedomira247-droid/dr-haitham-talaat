@@ -32,7 +32,7 @@
 
 1. **ريبو عام على GitHub** فيه محتويات مجلد الموقع.
 2. اختار طريقة النشر:
-   - **الأسهل (بدون أي مفتاح):** من لوحة Cloudflare: Workers & Pages ← المشروع `haitham-octo` ← Settings ← Builds & deployments ← Connect to Git ← اختار الريبو والفرع `main`. كل push هينشر لوحده.
+   - **الأسهل (بدون أي مفتاح):** من لوحة Cloudflare: Workers & Pages ← المشروع `dr-haitham-talaat` ← Settings ← Builds & deployments ← Connect to Git ← اختار الريبو والفرع `main`. كل push هينشر لوحده.
    - **أو من داخل الـAction:** أضف سرّين في GitHub (Settings ← Secrets and variables ← Actions): `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID`. الـAction هينشر بـwrangler.
 3. شغّل الـworkflow يدويًا مرة: Actions ← تحديث المحتوى اليومي ← Run workflow.
 
