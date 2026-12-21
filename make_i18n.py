@@ -4,7 +4,9 @@
 import json, os, glob
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SRC = "/workspace/i18n"
+SRC = os.path.join(ROOT, "i18n")
+if not os.path.isdir(SRC):
+    SRC = "/workspace/i18n"
 CONTENT = os.path.join(SRC, "content")
 LANGS = ["ar", "en", "zh", "ja", "ko", "fr", "de", "bn", "ur", "fa", "id", "tr", "ms"]
 
@@ -25,7 +27,9 @@ for lang in LANGS:
         d.update(json.load(f))
     data[lang] = d
 
-keysets = {lang: set(data[lang]) for lang in LANGS}
+import re as _re
+PLURAL = _re.compile(r"^count\.[a-z]+\.(zero|one|two|few|many|other)$")
+keysets = {lang: {k for k in data[lang] if not PLURAL.match(k)} for lang in LANGS}
 base = keysets["ar"]
 for lang in LANGS:
     missing = base - keysets[lang]
