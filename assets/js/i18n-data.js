@@ -248,7 +248,37 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "دروس فردية",
   "shuhat.title": "دروس في الشبهات",
   "debates.callout": "وحدة كاملة بالترتيب — {n} مناظرة ومواجهة.",
-  "shuhat.unitsTitle": "وحدات كاملة في الرد"
+  "shuhat.unitsTitle": "وحدات كاملة في الرد",
+  "count.units.one": "{n} وحدة",
+  "count.units.two": "{n} وحدتان",
+  "count.units.few": "{n} وحدات",
+  "count.units.many": "{n} وحدة",
+  "count.units.other": "{n} وحدة",
+  "count.lessons.one": "{n} درس",
+  "count.lessons.two": "{n} درسان",
+  "count.lessons.few": "{n} دروس",
+  "count.lessons.many": "{n} درس",
+  "count.lessons.other": "{n} درس",
+  "count.books.one": "{n} كتاب",
+  "count.books.two": "{n} كتابان",
+  "count.books.few": "{n} كتب",
+  "count.books.many": "{n} كتاب",
+  "count.books.other": "{n} كتاب",
+  "count.debates.one": "{n} مناظرة",
+  "count.debates.two": "{n} مناظرتان",
+  "count.debates.few": "{n} مناظرات",
+  "count.debates.many": "{n} مناظرة",
+  "count.debates.other": "{n} مناظرة",
+  "count.views.one": "{n} مشاهدة",
+  "count.views.two": "{n} مشاهدتان",
+  "count.views.few": "{n} مشاهدات",
+  "count.views.many": "{n} مشاهدة",
+  "count.views.other": "{n} مشاهدة",
+  "count.videos.one": "{n} فيديو",
+  "count.videos.two": "{n} فيديوان",
+  "count.videos.few": "{n} فيديوهات",
+  "count.videos.many": "{n} فيديو",
+  "count.videos.other": "{n} فيديو"
  },
  "en": {
   "page.home": "Dr. Haitham Talaat — Official lessons & books",
@@ -497,7 +527,19 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "Single lessons",
   "shuhat.title": "Lessons on doubts",
   "debates.callout": "A complete unit in order — {n} debates and encounters.",
-  "shuhat.unitsTitle": "Complete units on answering doubts"
+  "shuhat.unitsTitle": "Complete units on answering doubts",
+  "count.units.one": "{n} unit",
+  "count.units.other": "{n} units",
+  "count.lessons.one": "{n} lesson",
+  "count.lessons.other": "{n} lessons",
+  "count.books.one": "{n} book",
+  "count.books.other": "{n} books",
+  "count.debates.one": "{n} debate",
+  "count.debates.other": "{n} debates",
+  "count.views.one": "{n} view",
+  "count.views.other": "{n} views",
+  "count.videos.one": "{n} video",
+  "count.videos.other": "{n} videos"
  },
  "zh": {
   "page.home": "海赛姆·塔拉特博士 — 课程与书籍官方平台",
@@ -746,7 +788,13 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "单集课程",
   "shuhat.title": "质疑专题课程",
   "debates.callout": "完整单元，按顺序排列 — {n} 场辩论与交锋。",
-  "shuhat.unitsTitle": "回应质疑的完整单元"
+  "shuhat.unitsTitle": "回应质疑的完整单元",
+  "count.units.other": "{n} 个单元",
+  "count.lessons.other": "{n} 节课",
+  "count.books.other": "{n} 本书",
+  "count.debates.other": "{n} 场辩论",
+  "count.views.other": "{n} 次观看",
+  "count.videos.other": "{n} 个视频"
  },
  "ja": {
   "page.home": "ハイサム・タラート博士 — 講義と書籍の公式プラットフォーム",
@@ -995,7 +1043,13 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "単発の講義",
   "shuhat.title": "疑念に関する講義",
   "debates.callout": "順番に並んだ完全なユニット — {n} の討論と対峙。",
-  "shuhat.unitsTitle": "疑念への応答の完全なユニット"
+  "shuhat.unitsTitle": "疑念への応答の完全なユニット",
+  "count.units.other": "{n} ユニット",
+  "count.lessons.other": "{n} 講義",
+  "count.books.other": "{n} 冊",
+  "count.debates.other": "{n} 討論",
+  "count.views.other": "{n} 回視聴",
+  "count.videos.other": "{n} 本の動画"
  },
  "ko": {
   "page.home": "하이삼 탈라아트 박사 — 강의와 도서 공식 플랫폼",
@@ -1244,7 +1298,13 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "단일 강의",
   "shuhat.title": "의혹 관련 강의",
   "debates.callout": "순서대로 정리된 완전한 단원 — {n}개의 토론과 대결.",
-  "shuhat.unitsTitle": "의혹 응답 완전 단원"
+  "shuhat.unitsTitle": "의혹 응답 완전 단원",
+  "count.units.other": "{n}개 단원",
+  "count.lessons.other": "{n}개 강의",
+  "count.books.other": "{n}권",
+  "count.debates.other": "{n}개 토론",
+  "count.views.other": "{n}회 조회",
+  "count.videos.other": "{n}개 영상"
  },
  "fr": {
   "page.home": "Dr. Haitham Talaat — La plateforme officielle des cours et des livres",
@@ -1493,7 +1553,19 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "Leçons isolées",
   "shuhat.title": "Leçons sur les objections",
   "debates.callout": "Une série complète dans l'ordre — {n} débats et confrontations.",
-  "shuhat.unitsTitle": "Séries complètes sur les objections"
+  "shuhat.unitsTitle": "Séries complètes sur les objections",
+  "count.units.one": "{n} unité",
+  "count.units.other": "{n} unités",
+  "count.lessons.one": "{n} leçon",
+  "count.lessons.other": "{n} leçons",
+  "count.books.one": "{n} livre",
+  "count.books.other": "{n} livres",
+  "count.debates.one": "{n} débat",
+  "count.debates.other": "{n} débats",
+  "count.views.one": "{n} vue",
+  "count.views.other": "{n} vues",
+  "count.videos.one": "{n} vidéo",
+  "count.videos.other": "{n} vidéos"
  },
  "de": {
   "page.home": "Dr. Haitham Talaat — Die offizielle Plattform für Lektionen und Bücher",
@@ -1742,7 +1814,19 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "Einzelstunden",
   "shuhat.title": "Lektionen zu Einwänden",
   "debates.callout": "Eine vollständige Einheit in Reihenfolge — {n} Debatten und Begegnungen.",
-  "shuhat.unitsTitle": "Vollständige Einheiten zu Einwänden"
+  "shuhat.unitsTitle": "Vollständige Einheiten zu Einwänden",
+  "count.units.one": "{n} Einheit",
+  "count.units.other": "{n} Einheiten",
+  "count.lessons.one": "{n} Lektion",
+  "count.lessons.other": "{n} Lektionen",
+  "count.books.one": "{n} Buch",
+  "count.books.other": "{n} Bücher",
+  "count.debates.one": "{n} Debatte",
+  "count.debates.other": "{n} Debatten",
+  "count.views.one": "{n} Aufruf",
+  "count.views.other": "{n} Aufrufe",
+  "count.videos.one": "{n} Video",
+  "count.videos.other": "{n} Videos"
  },
  "bn": {
   "page.home": "ড. হাইসাম তালাআত — পাঠ ও বইয়ের সরকারি প্ল্যাটফর্ম",
@@ -1991,7 +2075,19 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "একক পাঠ",
   "shuhat.title": "সংশয় নিয়ে পাঠ",
   "debates.callout": "ধারাবাহিকভাবে সাজানো পূর্ণ ইউনিট — {n} বিতর্ক ও মুখোমুখি।",
-  "shuhat.unitsTitle": "সংশয়ের জবাবে পূর্ণ ইউনিট"
+  "shuhat.unitsTitle": "সংশয়ের জবাবে পূর্ণ ইউনিট",
+  "count.units.one": "{n} ইউনিট",
+  "count.units.other": "{n} ইউনিট",
+  "count.lessons.one": "{n} পাঠ",
+  "count.lessons.other": "{n} পাঠ",
+  "count.books.one": "{n} বই",
+  "count.books.other": "{n} বই",
+  "count.debates.one": "{n} বিতর্ক",
+  "count.debates.other": "{n} বিতর্ক",
+  "count.views.one": "{n} বার দেখা",
+  "count.views.other": "{n} বার দেখা",
+  "count.videos.one": "{n} ভিডিও",
+  "count.videos.other": "{n} ভিডিও"
  },
  "ur": {
   "page.home": "ڈاکٹر ہیثم طلعت — سبق اور کتابوں کا سرکاری پلیٹ فارم",
@@ -2240,7 +2336,19 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "انفرادی اسباق",
   "shuhat.title": "شبہات پر اسباق",
   "debates.callout": "ترتیب سے مکمل یونٹ — {n} مناظرے اور مقابلے۔",
-  "shuhat.unitsTitle": "شبہات کے جواب میں مکمل یونٹس"
+  "shuhat.unitsTitle": "شبہات کے جواب میں مکمل یونٹس",
+  "count.units.one": "{n} یونٹ",
+  "count.units.other": "{n} یونٹس",
+  "count.lessons.one": "{n} سبق",
+  "count.lessons.other": "{n} اسباق",
+  "count.books.one": "{n} کتاب",
+  "count.books.other": "{n} کتابیں",
+  "count.debates.one": "{n} مناظرہ",
+  "count.debates.other": "{n} مناظرے",
+  "count.views.one": "{n} ملاحظہ",
+  "count.views.other": "{n} ملاحظات",
+  "count.videos.one": "{n} ویڈیو",
+  "count.videos.other": "{n} ویڈیوز"
  },
  "fa": {
   "page.home": "دکتر هيثم طلعت — پلتفرم رسمی درس‌ها و کتاب‌ها",
@@ -2489,7 +2597,19 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "درس‌های تک",
   "shuhat.title": "درس‌های شبهات",
   "debates.callout": "یک واحد کامل به ترتیب — {n} مناظره و رویارویی.",
-  "shuhat.unitsTitle": "واحدهای کامل در پاسخ به شبهات"
+  "shuhat.unitsTitle": "واحدهای کامل در پاسخ به شبهات",
+  "count.units.one": "{n} واحد",
+  "count.units.other": "{n} واحد",
+  "count.lessons.one": "{n} درس",
+  "count.lessons.other": "{n} درس",
+  "count.books.one": "{n} کتاب",
+  "count.books.other": "{n} کتاب",
+  "count.debates.one": "{n} مناظره",
+  "count.debates.other": "{n} مناظره",
+  "count.views.one": "{n} بازدید",
+  "count.views.other": "{n} بازدید",
+  "count.videos.one": "{n} ویدیو",
+  "count.videos.other": "{n} ویدیو"
  },
  "id": {
   "page.home": "Dr. Haitham Talaat — Platform resmi pelajaran dan buku",
@@ -2738,7 +2858,13 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "Pelajaran tunggal",
   "shuhat.title": "Pelajaran tentang syubhat",
   "debates.callout": "Unit lengkap berurutan — {n} debat dan konfrontasi.",
-  "shuhat.unitsTitle": "Unit lengkap tentang jawaban syubhat"
+  "shuhat.unitsTitle": "Unit lengkap tentang jawaban syubhat",
+  "count.units.other": "{n} unit",
+  "count.lessons.other": "{n} pelajaran",
+  "count.books.other": "{n} buku",
+  "count.debates.other": "{n} debat",
+  "count.views.other": "{n} tayangan",
+  "count.videos.other": "{n} video"
  },
  "tr": {
   "page.home": "Dr. Haitham Talaat — Derslerin ve kitapların resmî platformu",
@@ -2987,7 +3113,13 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "Tek dersler",
   "shuhat.title": "Şüpheler üzerine dersler",
   "debates.callout": "Sırayla tam bir ünite — {n} münazara ve karşılaşma.",
-  "shuhat.unitsTitle": "Şüphelere cevapta tam üniteler"
+  "shuhat.unitsTitle": "Şüphelere cevapta tam üniteler",
+  "count.units.other": "{n} ünite",
+  "count.lessons.other": "{n} ders",
+  "count.books.other": "{n} kitap",
+  "count.debates.other": "{n} münazara",
+  "count.views.other": "{n} görüntüleme",
+  "count.videos.other": "{n} video"
  },
  "ms": {
   "page.home": "Dr. Haitham Talaat — Platform rasmi pelajaran dan buku",
@@ -3236,6 +3368,12 @@ window.HT_I18N_DATA = {
   "shuhat.eyebrow": "Pelajaran tunggal",
   "shuhat.title": "Pelajaran tentang syubhat",
   "debates.callout": "Unit lengkap mengikut urutan — {n} debat dan pertemuan.",
-  "shuhat.unitsTitle": "Unit lengkap tentang jawapan syubhat"
+  "shuhat.unitsTitle": "Unit lengkap tentang jawapan syubhat",
+  "count.units.other": "{n} unit",
+  "count.lessons.other": "{n} pelajaran",
+  "count.books.other": "{n} buku",
+  "count.debates.other": "{n} debat",
+  "count.views.other": "{n} tontonan",
+  "count.videos.other": "{n} video"
  }
 };

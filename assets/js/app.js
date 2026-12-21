@@ -27,6 +27,23 @@
     return s;
   }
 
+  // صيغة الجمع حسب قواعد اللغة (Intl.PluralRules) مع رجوع إلى .other
+  function plural(baseKey, n, fallback) {
+    var lang = currentLang();
+    var dict = (window.HT_I18N_DATA || {})[lang] || {};
+    var form = "other";
+    try {
+      form = new Intl.PluralRules(lang).select(n);
+    } catch (e) {
+      form = n === 1 ? "one" : "other";
+    }
+    var v = dict[baseKey + "." + form];
+    if (v === undefined) v = dict[baseKey + ".other"];
+    if (v === undefined) v = dict[baseKey];
+    if (v === undefined) v = fallback || "";
+    return String(v).split("{n}").join(num(n));
+  }
+
   function currentLang() {
     return (window.HT_I18n && window.HT_I18n.getLang) ? window.HT_I18n.getLang() : "ar";
   }
@@ -80,7 +97,7 @@
     } catch (e) {
       txt = String(n);
     }
-    return tf("count.views", { n: txt }, txt);
+    return plural("count.views", Math.round(n), txt);
   }
 
   // «قبل 3 أشهر» => نص نسبي بلغة الواجهة
@@ -247,7 +264,7 @@
       "<h3>" + esc(unit.title) + "</h3>" +
       (unit.desc ? "<p>" + esc(unit.desc) + "</p>" : "") +
       '<div class="track-card__foot">' +
-      "<span>" + tf("count.lessons", { n: num(lessons) }, num(lessons) + " درس") + (dur ? " • " + dur : "") + "</span>" +
+      "<span>" + plural("count.lessons", lessons, num(lessons) + " درس") + (dur ? " • " + dur : "") + "</span>" +
       '<span class="track-card__go">' + t("label.openUnit") + " " + ICONS.arrow + "</span>" +
       "</div>";
     return card;
@@ -397,13 +414,13 @@
     }
     var count = $("#unit-count");
     if (count) {
-      count.textContent = tf("count.lessons", { n: num(unitState.lessons.length) }, num(unitState.lessons.length) + " درس") + (totalDuration(unit) ? " • " + totalDuration(unit) : "");
+      count.textContent = plural("count.lessons", unitState.lessons.length, num(unitState.lessons.length) + " درس") + (totalDuration(unit) ? " • " + totalDuration(unit) : "");
     }
 
     var playerBox = $("#unit-player");
     var listBox = $("#unit-lessons");
     var panelCount = $("#unit-panel-count");
-    if (panelCount) panelCount.textContent = num(unitState.lessons.length) + " " + t("label.lessons");
+    if (panelCount) panelCount.textContent = plural("count.lessons", unitState.lessons.length, num(unitState.lessons.length) + " " + t("label.lessons"));
 
     unitState.sync = function () {
       var prev = $("#unit-prev");
@@ -843,7 +860,7 @@
         grid.appendChild(block);
       });
 
-      if (count) count.textContent = num(list.length) + " " + t("label.units");
+      if (count) count.textContent = plural("count.units", list.length, num(list.length) + " وحدة");
     }
 
     if (chips) {
@@ -909,7 +926,7 @@
       list.slice(0, shown).forEach(function (v) {
         grid.appendChild(videoCard(v));
       });
-      if (count) count.textContent = num(list.length) + " " + t("label.videos");
+      if (count) count.textContent = plural("count.videos", list.length, num(list.length) + " فيديو");
       if (moreWrap) {
         moreWrap.innerHTML = "";
         if (list.length > shown) {
@@ -978,7 +995,7 @@
       list.forEach(function (b) {
         grid.appendChild(bookCard(b));
       });
-      if (count) count.textContent = num(list.length) + " " + t("label.books");
+      if (count) count.textContent = plural("count.books", list.length, num(list.length) + " كتاب");
     }
 
     if (chips) {
@@ -1024,7 +1041,7 @@
       return config.re.test(v.title);
     });
     var count = $(config.count);
-    if (count) count.textContent = num(list.length) + " " + config.label;
+    if (count) count.textContent = plural(config.pluralKey || "count.videos", list.length, num(list.length) + " " + config.label);
     grid.innerHTML = "";
     if (!list.length) grid.appendChild(el("div", "empty", t("label.empty")));
     list.forEach(function (v) {
@@ -1222,7 +1239,8 @@
       var n = parseInt(node.getAttribute("data-count"), 10) || 0;
       var key = node.getAttribute("data-count-key") || "";
       var fallback = node.textContent || num(n);
-      node.textContent = key ? tf(key, { n: num(n) }, fallback) : num(n);
+      if (key && /^count\./.test(key)) node.textContent = plural(key, n, fallback);
+      else node.textContent = key ? tf(key, { n: num(n) }, fallback) : num(n);
     });
   }
 
