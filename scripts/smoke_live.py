@@ -14,7 +14,7 @@ import sys
 import urllib.error
 import urllib.request
 
-BASE = "https://haitham-octo.pages.dev"
+BASE = "https://dr-haitham-talaat.pages.dev"
 PAGES = ["/", "/units.html", "/videos.html", "/debates.html", "/shubuhat.html",
          "/books.html", "/reader.html?id=2829125", "/unit.html?id=PLN2jADncOIAIgVBU8dlU5TwVqNGZ-QuvI"]
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
@@ -32,7 +32,7 @@ def get(url, binary=False, hops=0):
             location = exc.headers.get("Location") or ""
             if location:
                 if location.startswith("/"):
-                    location = "https://haitham-octo.pages.dev" + location
+                    location = "https://dr-haitham-talaat.pages.dev" + location
                 return get(location, binary=binary, hops=hops + 1)
         raise
 
