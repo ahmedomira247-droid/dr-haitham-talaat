@@ -1,8 +1,14 @@
 {
-  "run_at": "2026-12-22T10:56:59+00:00",
+  "run_at": "2026-12-23T11:06:09+00:00",
   "dry_run": false,
   "videos": {
-    "new": [],
+    "new": [
+      {
+        "id": "VMqh0dAoHeE",
+        "title": "من كواليس مناظرة الجمعة القادمة إن شاء الله",
+        "published": "2026-12-22"
+      }
+    ],
     "skipped": [
       {
         "id": "BrQbhLy5daA",

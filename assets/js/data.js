@@ -3095,6 +3095,11 @@ window.HT_DATA = {
       "desc": "آخر ما نُشر على قناة د. هيثم طلعت، يُحدَّث تلقائيًا.",
       "lessons": [
         {
+          "id": "VMqh0dAoHeE",
+          "title": "من كواليس مناظرة الجمعة القادمة إن شاء الله",
+          "duration": ""
+        },
+        {
           "id": "BTlhvyHkQ-U",
           "title": "بث عاجل مع الغول الذي يهرب من مناظرته الملاحدة أجمعين",
           "duration": ""
@@ -3110,6 +3115,16 @@ window.HT_DATA = {
   ],
   "videos": [
     {
+      "id": "VMqh0dAoHeE",
+      "title": "من كواليس مناظرة الجمعة القادمة إن شاء الله",
+      "duration": "",
+      "views": "",
+      "when": "قبل يوم",
+      "published": "2026-12-22",
+      "unit": "auto-new",
+      "n": 0
+    },
+    {
       "id": "BTlhvyHkQ-U",
       "title": "بث عاجل مع الغول الذي يهرب من مناظرته الملاحدة أجمعين",
       "duration": "",
@@ -3117,7 +3132,7 @@ window.HT_DATA = {
       "when": "قبل 3 أشهر",
       "published": "2026-09-17",
       "unit": "auto-new",
-      "n": 0
+      "n": 1
     },
     {
       "id": "R6DEZnK9F2I",
@@ -3127,7 +3142,7 @@ window.HT_DATA = {
       "when": "قبل 4 أشهر",
       "published": "2026-08-09",
       "unit": "auto-new",
-      "n": 1
+      "n": 2
     },
     {
       "id": "bJl5L8LqPlc",
